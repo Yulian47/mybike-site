@@ -1,0 +1,195 @@
+/* MyBiKE: стилі за макетом Figma (MyBike 1260 / 744 / 320) */
+@font-face{font-family:'Poppins';font-weight:400;font-style:normal;font-display:swap;src:url(assets/fonts/poppins-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:500;font-style:normal;font-display:swap;src:url(assets/fonts/poppins-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:600;font-style:normal;font-display:swap;src:url(assets/fonts/poppins-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:700;font-style:normal;font-display:swap;src:url(assets/fonts/poppins-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Ubuntu';font-weight:500;font-style:normal;font-display:swap;src:url(assets/fonts/ubuntu-latin-500-normal.woff2) format('woff2')}
+
+:root{
+  --bg:#1d1d1d; --fg:#fff; --field:#f8f8fa; --field-ph:#7e7e83; --field-text:#292929; --field-hover:#d5d7de;
+  --menu-bg:#c2c2c2;
+  --pad:120px; --max:1260px;
+  --font:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.4 var(--font);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
+ul{list-style:none}
+:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ───────── Шапка ───────── */
+.header{position:absolute;z-index:20;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:var(--max);display:flex;align-items:center;justify-content:space-between;padding:36px var(--pad)}
+.logo img{width:187px;height:56px}
+.header-btns{display:flex;gap:32px;align-items:flex-start}
+.header-btns img{width:32px;height:32px}
+.phone-link{display:flex;gap:20px;align-items:center;text-decoration:none}
+.phone-num{font:700 12px/16px var(--font);letter-spacing:2px;text-transform:uppercase;text-align:right;opacity:0;transform:translateX(8px);transition:opacity .25s,transform .25s;white-space:nowrap}
+.phone-link:hover .phone-num,.phone-link:focus-visible .phone-num{opacity:1;transform:none}
+.burger{background:none;border:0;padding:0;cursor:pointer;width:32px;height:32px;line-height:0}
+.burger:hover img,.phone-link:hover img{opacity:.75}
+
+/* ───────── Меню (оверлей) ───────── */
+.menu{position:fixed;inset:0;z-index:50;background:var(--menu-bg);color:#1d1d1d;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s;overflow-y:auto}
+.menu.open{visibility:visible;opacity:1}
+.menu-head{display:flex;align-items:center;justify-content:space-between;max-width:var(--max);margin:0 auto;padding:36px var(--pad)}
+.menu-close{background:none;border:0;padding:0;cursor:pointer;line-height:0}
+.menu-list{max-width:var(--max);margin:0 auto;padding:16px var(--pad) 0;display:grid;gap:32px}
+.menu-list a{font:700 22px/22px var(--font);letter-spacing:2px;text-transform:uppercase;text-decoration:none;display:inline-block;padding-bottom:6px;border-bottom:1px solid transparent}
+.menu-list a:hover,.menu-list a:focus-visible{border-bottom-color:#1d1d1d}
+.menu-cta{max-width:var(--max);margin:0 auto;padding:56px var(--pad) 48px;display:grid;gap:14px;justify-items:start}
+.menu-phone{font:700 16px/27px var(--font);text-transform:uppercase;text-decoration:none}
+.menu-book{font:700 12px/16px var(--font);letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-bottom:1px solid #1d1d1d;padding-bottom:8px}
+body.menu-open{overflow:hidden}
+
+/* ───────── Hero ───────── */
+.hero{position:relative;height:711px;max-width:var(--max);margin:0 auto;overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.hero-title{position:absolute;left:50%;top:66%;transform:translate(-50%,-50%);width:672px;max-width:calc(100% - 40px);text-align:center;font:700 80px/1 var(--font);letter-spacing:-1.5px}
+
+/* ───────── Загальні заголовки ───────── */
+.section-title{font:500 64px/1 var(--font);letter-spacing:-1.5px;text-align:center}
+main>section:not(.hero){max-width:var(--max);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+
+/* ───────── Move Free ───────── */
+.move-free{display:flex;gap:24px;align-items:flex-start;padding-top:120px}
+.move-free h2{font:500 64px/1 var(--font);letter-spacing:-1.5px;width:411px;flex:none}
+.move-free p{font:500 23px/1.4 var(--font);width:498px}
+
+/* ───────── Compare Bikes ───────── */
+.compare{padding-top:120px}
+.bikes{display:grid;grid-template-columns:repeat(3,324px);gap:24px;justify-content:space-between;margin-top:120px}
+.bike-img{height:256px;overflow:hidden}
+.bike-img img{width:100%;height:100%;object-fit:cover}
+.bike h3{font:700 24px/1.4 var(--font);margin-top:32px}
+.bike p{font:400 16px/1.4 var(--font);margin-top:10px}
+.bike .price{font:700 24px/1.4 var(--font);margin-top:24px}
+
+/* ───────── The Details ───────── */
+.details{padding-top:120px}
+.details .section-title{margin-bottom:112px}
+.detail+.detail{margin-top:150px}
+.shots{display:flex;gap:24px;align-items:flex-start}
+.shot{position:relative;overflow:hidden;height:320px}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot-wide{width:672px;flex:none}
+.shot-sq{width:324px;flex:none}
+.shot.flip img{transform:scaleX(-1)}
+.patch{position:absolute;left:579px;top:272px;width:91px;height:37px;background:linear-gradient(180deg,#47453e 0%,#45433c 23%,#454340 45%,#45423c 65%,#44423b 81%,#423f3a 100%);display:block}
+.detail h3{font:700 24px/1.4 var(--font);margin-top:16px}
+.detail p{font:400 16px/1.4 var(--font);margin-top:0;width:min(672px,100%);margin-top:0}
+.d3 .shots{flex-direction:row}
+.d3 .shot-wide{margin-left:0}
+.explore{margin:112px auto 0;width:324px}
+
+/* ───────── Кнопки ───────── */
+.btn{display:flex;align-items:center;justify-content:center;height:56px;padding:0 48px;border:0;border-radius:40px;background:#fff;color:#1d1d1d;font:700 16px/27px var(--font);text-decoration:none;cursor:pointer;transition:box-shadow .2s,transform .1s}
+.btn:hover{box-shadow:1px 4px 8px rgba(232,232,240,.4)}
+.btn:active{box-shadow:1px 4px 8px rgba(232,232,240,.64);transform:translateY(1px)}
+
+/* ───────── Contact ───────── */
+.contact{padding-top:140px;padding-bottom:140px}
+.contact-grid{display:grid;grid-template-columns:411px 1fr;gap:0 160px;margin-top:48px;align-items:start}
+.form{display:grid;gap:16px}
+.field{display:block}
+.field input,.field textarea{width:100%;background:var(--field);border:1px solid transparent;color:var(--field-text);font:400 14px/20px var(--font);padding:14px 16px;border-radius:40px;outline:0;transition:border-color .15s}
+.field input{height:48px;padding-top:0;padding-bottom:0}
+.field textarea{border-radius:16px;resize:vertical;min-height:160px}
+.field input::placeholder,.field textarea::placeholder{color:var(--field-ph)}
+.field input:hover,.field textarea:hover{border-color:var(--field-hover)}
+.field input:focus,.field textarea:focus{border-color:var(--field-text)}
+.field.invalid input,.field.invalid textarea{border-color:#e5484d}
+.send{width:100%;margin-top:12px}
+.form-status{min-height:22px;font:400 14px/20px var(--font);color:#fff}
+.contacts{display:grid;gap:26px}
+.contacts dt{font:400 14px/1.4 var(--font)}
+.contacts dd{font:500 16px/1.4 var(--font);margin-top:0}
+.contacts a{text-decoration:none}
+.contacts a:hover{text-decoration:underline}
+
+/* ───────── Footer ───────── */
+.footer{position:relative;max-width:var(--max);margin:0 auto}
+.footer-img{width:100%;height:555px;object-fit:cover;object-position:50% 50%}
+.copy{position:absolute;right:var(--pad);bottom:24px;font:500 14px/1 'Ubuntu',var(--font);text-transform:uppercase;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+
+/* ═════════ Планшет (макет 744) ═════════ */
+@media (max-width:1100px){
+  :root{--pad:72px}
+  .header{padding:36px var(--pad)}
+  .hero{height:628px}
+  .hero-img{object-position:45% 50%}
+  .hero-title{top:74%;width:600px;font-size:64px}
+  .section-title{font-size:48px}
+  .move-free{padding-top:120px;gap:24px;justify-content:space-between}
+  .move-free h2{font-size:48px;width:288px}
+  .move-free p{width:288px}
+  .compare{padding-top:120px}
+  .bikes{grid-template-columns:392px;justify-content:center;gap:48px;margin-top:96px}
+  .bike-img{height:316px}
+  .bike .price{margin-top:16px}
+  .details .section-title{margin-bottom:96px}
+  .shots{gap:24px}
+  .shot{height:187px}
+  .d1 .shot-wide,.d2 .shot-wide{width:392px}
+  .d1 .shot-sq,.d2 .shot-sq{width:184px}
+  .d3 .shot-sq{width:184px}
+  .d3 .shot-wide{width:395px;flex:1 1 auto}
+  .patch{left:337px;top:158px;width:53px;height:22px}
+  .detail+.detail{margin-top:56px}
+  .detail p{width:600px}
+  .explore{width:392px;margin-top:80px}
+  .contact{padding-top:120px}
+  .contact-grid{grid-template-columns:288px 1fr;gap:0 24px}
+  .contacts{padding-left:0}
+  .footer-img{height:480px;object-position:80% 50%}
+  .menu-head,.menu-list,.menu-cta{padding-left:var(--pad);padding-right:var(--pad)}
+}
+
+/* ═════════ Мобільний (макет 320) ═════════ */
+@media (max-width:743px){
+  :root{--pad:20px}
+  .header{padding:24px var(--pad)}
+  .logo img{width:130px;height:38px}
+  .header-btns{gap:24px}
+  .header-btns img{width:24px;height:24px}
+  .phone-num{display:none}
+  .hero{height:480px}
+  .hero-img{object-position:100% 50%}
+  .hero-title{top:78%;font-size:36px;width:279px}
+  .section-title{font-size:32px;line-height:32px}
+  .move-free{display:block;padding-top:60px}
+  .move-free h2{font-size:32px;width:auto}
+  .move-free p{width:auto;margin-top:24px}
+  .compare{padding-top:80px}
+  .compare .section-title{text-transform:capitalize}
+  .bikes{grid-template-columns:1fr;gap:48px;margin-top:40px}
+  .bike-img{height:228px}
+  .bike .price{margin-top:16px}
+  .details{padding-top:80px}
+  .details .section-title{text-transform:capitalize;margin-bottom:40px}
+  .shots{gap:20px}
+  .shot{height:auto;aspect-ratio:1/1;flex:1 1 0;min-width:0}
+  .shot-wide,.shot-sq,.d1 .shot-wide,.d2 .shot-wide,.d1 .shot-sq,.d2 .shot-sq,.d3 .shot-sq,.d3 .shot-wide{width:auto;flex:1 1 0}
+  .patch{display:none}
+  .detail h3{margin-top:24px}
+  .detail p{width:auto;margin-top:12px}
+  .detail+.detail{margin-top:56px}
+  .explore{width:100%;margin-top:56px}
+  .contact{padding-top:80px;padding-bottom:80px}
+  .contact-grid{grid-template-columns:1fr;gap:56px;margin-top:32px}
+  .footer-img{height:200px;object-position:82% 50%}
+  .copy{right:var(--pad);bottom:16px}
+  .menu-head{padding:24px var(--pad)}
+  .menu-head .logo img{width:130px;height:38px}
+  .menu-head .menu-close img{width:24px;height:24px}
+  .menu-list{gap:28px;padding-top:16px}
+  .menu-list a{font-size:20px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
