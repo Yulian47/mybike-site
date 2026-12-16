@@ -60,6 +60,19 @@
     [].forEach.call(revealEls, function (el) { el.classList.add('in'); });
   }
 
+  // Підсвітка активного пункту меню
+  var spyLinks = {};
+  [].forEach.call(document.querySelectorAll('.nav-inline a'), function (a) { spyLinks[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        for (var k in spyLinks) spyLinks[k].classList.toggle('active', k === en.target.id);
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(spyLinks).forEach(function (id) { var el = document.getElementById(id); if (el) spy.observe(el); });
+  }
+
   // Лічильники
   var counters = document.querySelectorAll('[data-count]');
   function runCounter(el) {

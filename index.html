@@ -11,6 +11,7 @@
 <meta property="og:description" content="Elsykler, prøvekjøring og profesjonell sykkelservice på ett sted.">
 <meta property="og:image" content="assets/img/hero.webp">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BikeStore","name":"MyBiKE","description":"Elsykler, prøvekjøring og sykkelverksted.","telephone":"+47 22 00 00 00","email":"hello@mybike.no","address":{"@type":"PostalAddress","streetAddress":"Storgata 1","addressLocality":"Oslo","postalCode":"0155","addressCountry":"NO"},"openingHours":["Mo-Fr 09:00-18:00","Sa 10:00-15:00"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kan jeg prøvekjøre før jeg kjøper?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Bestill prøvekjøring i skjemaet nedenfor, så setter vi av en sykkel og et tidspunkt som passer deg."}}, {"@type": "Question", "name": "Hvor lang tid tar en service?", "acceptedAnswer": {"@type": "Answer", "text": "De fleste servicer er ferdige innen 48 timer. Du får en melding så snart sykkelen er klar."}}, {"@type": "Question", "name": "Servicerer dere sykler fra andre merker?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Verkstedet vårt tar imot alle sykler, både elektriske og vanlige."}}, {"@type": "Question", "name": "Kan dere hente sykkelen hjemme hos meg?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, vi kan hente og levere sykkelen. Skriv det i meldingen når du bestiller service."}}]}</script>
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preload" href="assets/fonts/sora-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/hero.webp" as="image">
@@ -18,11 +19,16 @@
 </head>
 <body>
 
+<a class="skip" href="#main">Hopp til innhold</a>
 <div class="progress" aria-hidden="true"></div>
 
 <header class="header" id="top">
   <a class="logo" href="#top" aria-label="MyBiKE, hjem"><img src="assets/icons/logo.svg" alt="MyBiKE" width="187" height="56"></a>
+  <nav class="nav-inline" aria-label="Hovednavigasjon">
+    <a href="#compare">Sykler</a><a href="#details">Detaljer</a><a href="#service">Service</a><a href="#faq">Spørsmål</a><a href="#contact">Kontakt</a>
+  </nav>
   <div class="header-btns">
+    <a class="btn btn-sm" href="#contact" data-interest="Prøvekjøring">Bestill prøvekjøring</a>
     <button class="burger" type="button" aria-label="Åpne meny" aria-expanded="false" aria-controls="menu">
       <img src="assets/icons/burger.svg" alt="" width="32" height="32">
     </button>
@@ -40,7 +46,8 @@
     <li style="--i:2"><a href="#compare" data-close>Sammenlign sykler</a></li>
     <li style="--i:3"><a href="#details" data-close>Detaljer</a></li>
     <li style="--i:4"><a href="#service" data-close>Service og reparasjon</a></li>
-    <li style="--i:5"><a href="#contact" data-close>Kontakt</a></li>
+    <li style="--i:5"><a href="#faq" data-close>Vanlige spørsmål</a></li>
+    <li style="--i:6"><a href="#contact" data-close>Kontakt</a></li>
   </ul>
   <div class="menu-cta">
     <a class="menu-phone" href="tel:+4722000000">+47 22 00 00 00</a>
@@ -48,7 +55,7 @@
   </div>
 </nav>
 
-<main>
+<main id="main">
   <section class="hero" aria-label="MyBiKE">
     <div class="hero-media"><img width="2400" height="1695" class="hero-img" src="assets/img/hero.webp" alt="" fetchpriority="high"></div>
     <div class="hero-content">
@@ -169,6 +176,16 @@
       <li class="reveal" style="--d:.12s"><b>02</b><h3>Lever eller hent</h3><p>Kom innom, eller vi henter sykkelen hjemme hos deg.</p></li>
       <li class="reveal" style="--d:.24s"><b>03</b><h3>Klar for tur</h3><p>Du får en melding så snart sykkelen er ferdig.</p></li>
     </ol>
+  </section>
+
+  <section class="faq" id="faq">
+    <h2 class="section-title reveal">Vanlige spørsmål</h2>
+    <div class="faq-list reveal" style="--d:.1s">
+      <details><summary>Kan jeg prøvekjøre før jeg kjøper?</summary><p>Ja. Bestill prøvekjøring i skjemaet nedenfor, så setter vi av en sykkel og et tidspunkt som passer deg.</p></details>
+      <details><summary>Hvor lang tid tar en service?</summary><p>De fleste servicer er ferdige innen 48 timer. Du får en melding så snart sykkelen er klar.</p></details>
+      <details><summary>Servicerer dere sykler fra andre merker?</summary><p>Ja. Verkstedet vårt tar imot alle sykler, både elektriske og vanlige.</p></details>
+      <details><summary>Kan dere hente sykkelen hjemme hos meg?</summary><p>Ja, vi kan hente og levere sykkelen. Skriv det i meldingen når du bestiller service.</p></details>
+    </div>
   </section>
 
   <section class="contact" id="contact">
