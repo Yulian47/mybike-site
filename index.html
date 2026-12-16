@@ -131,23 +131,44 @@
   <section class="compare" id="compare">
     <h2 class="section-title reveal">Sammenlign sykler</h2>
     <div class="bikes">
-      <article class="bike reveal">
-        <div class="bike-img"><img width="1200" height="978" src="assets/img/bike-sporty4.webp" alt="Sykkelen Sporty 4" loading="lazy" style="object-position:50% 100%"></div>
-        <h3>Sporty 4</h3>
-        <p>Den ikoniske rammen løftet til nye høyder, som en sporty og aktiv sykkel.</p>
-        <div class="bike-foot"><p class="price">25 900 kr</p><a class="link-arrow" href="#contact" data-interest="Prøvekjøring" data-bike="Sporty 4">Prøvekjør <span aria-hidden="true">→</span></a></div>
+      <article class="bike reveal" data-frame="Sporty ramme for aktiv kjøring" data-tag="Sporty · Aktiv">
+        <div class="bike-img"><img width="1200" height="978" src="assets/img/bike-sporty4.webp" alt="Sykkelen Sporty 4" loading="lazy" style="object-position:50% 100%"><span class="bike-badge">Sporty · Aktiv</span></div>
+        <div class="bike-body">
+          <h3>Sporty 4</h3>
+          <p class="bike-desc">Den ikoniske rammen løftet til nye høyder, som en sporty og aktiv sykkel.</p>
+          <ul class="bike-chips"><li>70 km rekkevidde</li><li>2,4 kg batteri</li></ul>
+          <p class="price">25 900 kr</p>
+          <div class="bike-actions">
+            <a class="btn btn-sm" href="#contact" data-interest="Prøvekjøring" data-bike="Sporty 4">Prøvekjør</a>
+            <button class="btn btn-sm btn-ghost" type="button" data-details>Les mer</button>
+          </div>
+        </div>
       </article>
-      <article class="bike reveal" style="--d:.1s">
-        <div class="bike-img"><img width="1200" height="946" src="assets/img/bike-ride-in-town.webp" alt="Sykkelen Ride in town ST" loading="lazy"></div>
-        <h3>Ride in town ST</h3>
-        <p>En åpen ramme for oppreist sittestilling, byens mest komfortable tur.</p>
-        <div class="bike-foot"><p class="price">25 900 kr</p><a class="link-arrow" href="#contact" data-interest="Prøvekjøring" data-bike="Ride in town ST">Prøvekjør <span aria-hidden="true">→</span></a></div>
+      <article class="bike reveal" style="--d:0.1s" data-frame="Åpen ramme, oppreist sittestilling" data-tag="Komfort · Oppreist">
+        <div class="bike-img"><img width="1200" height="946" src="assets/img/bike-ride-in-town.webp" alt="Sykkelen Ride in town ST" loading="lazy" style="object-position:50% 50%"><span class="bike-badge">Komfort · Oppreist</span></div>
+        <div class="bike-body">
+          <h3>Ride in town ST</h3>
+          <p class="bike-desc">En åpen ramme for oppreist sittestilling, byens mest komfortable tur.</p>
+          <ul class="bike-chips"><li>70 km rekkevidde</li><li>2,4 kg batteri</li></ul>
+          <p class="price">25 900 kr</p>
+          <div class="bike-actions">
+            <a class="btn btn-sm" href="#contact" data-interest="Prøvekjøring" data-bike="Ride in town ST">Prøvekjør</a>
+            <button class="btn btn-sm btn-ghost" type="button" data-details>Les mer</button>
+          </div>
+        </div>
       </article>
-      <article class="bike reveal" style="--d:.2s">
-        <div class="bike-img"><img width="1200" height="922" src="assets/img/bike-agile-ride3.webp" alt="Sykkelen Agile ride 3" loading="lazy"></div>
-        <h3>Agile ride 3</h3>
-        <p>Den lette rammen som har gjort seg fortjent på gata, en slank og kvikk sykkel.</p>
-        <div class="bike-foot"><p class="price">20 900 kr</p><a class="link-arrow" href="#contact" data-interest="Prøvekjøring" data-bike="Agile ride 3">Prøvekjør <span aria-hidden="true">→</span></a></div>
+      <article class="bike reveal" style="--d:0.2s" data-frame="Lett og kvikk ramme" data-tag="Lett · Kvikk">
+        <div class="bike-img"><img width="1200" height="922" src="assets/img/bike-agile-ride3.webp" alt="Sykkelen Agile ride 3" loading="lazy" style="object-position:50% 50%"><span class="bike-badge">Lett · Kvikk</span></div>
+        <div class="bike-body">
+          <h3>Agile ride 3</h3>
+          <p class="bike-desc">Den lette rammen som har gjort seg fortjent på gata, en slank og kvikk sykkel.</p>
+          <ul class="bike-chips"><li>70 km rekkevidde</li><li>2,4 kg batteri</li></ul>
+          <p class="price">20 900 kr</p>
+          <div class="bike-actions">
+            <a class="btn btn-sm" href="#contact" data-interest="Prøvekjøring" data-bike="Agile ride 3">Prøvekjør</a>
+            <button class="btn btn-sm btn-ghost" type="button" data-details>Les mer</button>
+          </div>
+        </div>
       </article>
     </div>
   </section>
@@ -181,8 +202,6 @@
       <h3>Hydrauliske skivebremser og lav vekt</h3>
       <p>Bremser med full stoppkraft i det øyeblikket du tar på dem. Det avtagbare batteriet gir opptil 70 km rekkevidde og veier bare 2,4 kg. Lys integrert i rammen gir deg synlighet dag og natt.</p>
     </article>
-
-    <a class="btn explore reveal" href="#service">Se service</a>
   </section>
 
   <section class="service" id="service">
@@ -268,6 +287,21 @@
   <img width="1600" height="705" class="footer-img" src="assets/img/footer-street.webp" alt="To syklister i et gangfelt, sett ovenfra" loading="lazy">
   <p class="copy">© 2026 MyBiKE</p>
 </footer>
+
+<dialog class="bike-dialog" id="bike-dialog" aria-labelledby="bd-title">
+  <button class="bd-close" type="button" aria-label="Lukk" data-dialog-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="bd-img"><img id="bd-img" src="" alt=""></div>
+  <div class="bd-info">
+    <p class="bd-tag" id="bd-tag"></p>
+    <h3 id="bd-title"></h3>
+    <p class="bd-desc" id="bd-desc"></p>
+    <dl class="bd-specs" id="bd-specs"></dl>
+    <div class="bd-foot">
+      <p class="price" id="bd-price"></p>
+      <a class="btn btn-sm" id="bd-cta" href="#contact" data-interest="Prøvekjøring" data-dialog-close>Bestill prøvekjøring</a>
+    </div>
+  </div>
+</dialog>
 
 <script src="script.js" defer></script>
 </body>
