@@ -452,7 +452,7 @@ p{text-wrap:pretty}
 
 /* Широкий десктоп: вертикальна картка справа */
 @media (min-width:1280px){
-  .hero-card{left:auto;right:max(48px,calc((100% - var(--max))/2 + 48px));bottom:48px;transform:none;width:280px;padding:14px;animation-name:cardInR}
+  .hero-card{left:auto;right:max(var(--pad),calc((100% - var(--max))/2 + var(--pad)));bottom:64px;transform:none;width:280px;padding:14px;animation-name:cardInR}
   @keyframes cardInR{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
   .hc-slide{grid-template-columns:1fr;gap:14px;align-items:start}
   .hc-img{height:150px}
@@ -461,4 +461,15 @@ p{text-wrap:pretty}
   .hc-foot{margin-top:14px}
   .hc-price{font-size:20px}
   .hc-ctrl{margin-top:12px}
+}
+
+.btn-sm span{display:inline-block;margin-left:8px;transition:transform .25s}
+.btn-sm:hover span{transform:translateX(4px)}
+
+/* Десктоп: композиція по сітці контейнера — текст зліва, картка справа, низи на одній лінії */
+@media (min-width:1280px){
+  .hero-content{left:max(var(--pad),calc((100% - var(--max))/2 + var(--pad)));top:auto;bottom:64px;transform:none;width:min(640px,50%);max-width:none;align-items:flex-start;text-align:left;gap:28px}
+  .hero-cta{justify-content:flex-start}
+  .scroll-cue{display:none}
+  .hero::after{background:linear-gradient(180deg,rgba(29,29,29,.4) 0%,rgba(29,29,29,0) 26%,rgba(29,29,29,.15) 50%,rgba(29,29,29,.88) 100%)}
 }
