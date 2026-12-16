@@ -1,3 +1,4 @@
+/* © 2026 Filigrana Digital. Alle rettigheter forbeholdt. All rights reserved. Unauthorised copying or reuse is prohibited. */
 /* MyBiKE: стилі за макетом Figma (MyBike 1260 / 744 / 320) */
 @font-face{font-family:'Inter';font-weight:400;font-style:normal;font-display:swap;src:url(assets/fonts/inter-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-weight:500;font-style:normal;font-display:swap;src:url(assets/fonts/inter-latin-500-normal.woff2) format('woff2')}
@@ -546,3 +547,5 @@ body.modal-open{overflow:hidden}
   .svc .bike-body{padding:22px 20px 20px}
   .svc .bike-body h3{font-size:22px}
 }
+
+@media (max-width:743px){.copy{left:var(--pad);text-align:right;font-size:11px;line-height:1.4;bottom:14px}}

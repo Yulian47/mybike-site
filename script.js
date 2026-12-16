@@ -1,3 +1,4 @@
+/* © 2026 Filigrana Digital. Alle rettigheter forbeholdt. All rights reserved. Unauthorised copying or reuse is prohibited. */
 /* MyBiKE: меню, анімації та форма */
 (function () {
   var body = document.body;
