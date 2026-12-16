@@ -60,6 +60,19 @@
     [].forEach.call(revealEls, function (el) { el.classList.add('in'); });
   }
 
+  // Підсвітка активного пункту меню
+  var spyLinks = {};
+  [].forEach.call(document.querySelectorAll('.nav-inline a'), function (a) { spyLinks[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        for (var k in spyLinks) spyLinks[k].classList.toggle('active', k === en.target.id);
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(spyLinks).forEach(function (id) { var el = document.getElementById(id); if (el) spy.observe(el); });
+  }
+
   // Лічильники
   var counters = document.querySelectorAll('[data-count]');
   function runCounter(el) {
@@ -67,7 +80,7 @@
     function step(t) {
       if (t0 === null) t0 = t;
       var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 4);
-      el.textContent = (end * e).toFixed(dec);
+      el.textContent = (end * e).toFixed(dec).replace('.', ',');
       if (p < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
@@ -88,7 +101,7 @@
     });
   });
 
-  // Форма: кнопки «Test ride» / «Book» заповнюють тему і повідомлення
+  // Форма: кнопки «Prøvekjør» / «Bestill» заповнюють тему і повідомлення
   var form = document.getElementById('contact-form');
   var status = document.getElementById('form-status');
   var interest = form.elements.interest;
@@ -98,7 +111,7 @@
     if (!a) return;
     interest.value = a.dataset.interest;
     if (a.dataset.bike && !message.value.trim()) {
-      message.value = (a.dataset.interest === 'Service' ? 'I would like to book: ' : 'I would like a test ride on: ') + a.dataset.bike + '.';
+      message.value = (a.dataset.interest === 'Service' ? 'Jeg ønsker å bestille: ' : 'Jeg ønsker prøvekjøring på: ') + a.dataset.bike + '.';
     }
   });
 
@@ -114,7 +127,7 @@
       if (!valid) ok = false;
     });
     status.classList.remove('ok');
-    if (!ok) { status.textContent = 'Please fill in all fields correctly.'; return; }
+    if (!ok) { status.textContent = 'Fyll ut alle feltene riktig.'; return; }
     status.textContent = '';
     sendBtn.classList.add('loading'); sendBtn.disabled = true;
     fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
@@ -122,8 +135,8 @@
       .catch(function () { return { ok: false }; })
       .then(function (res) {
         sendBtn.classList.remove('loading'); sendBtn.disabled = false;
-        if (res.ok) { status.classList.add('ok'); status.textContent = 'Thank you! We will get back to you shortly.'; form.reset(); }
-        else { status.textContent = (res && res.msg) || 'Could not send the message. Please email us directly.'; }
+        if (res.ok) { status.classList.add('ok'); status.textContent = 'Takk! Vi kontakter deg snart.'; form.reset(); }
+        else { status.textContent = (res && res.msg) || 'Kunne ikke sende meldingen. Send oss gjerne en e-post direkte.'; }
       });
   });
   form.addEventListener('input', function (e) { var f = e.target.closest('.field'); if (f) f.classList.remove('invalid'); });
