@@ -153,15 +153,6 @@
     [].forEach.call(counters, function (el) { el.textContent = '0'; co.observe(el); });
   }
 
-  // Підсвітка карток послуг за курсором
-  [].forEach.call(document.querySelectorAll('.svc'), function (card) {
-    card.addEventListener('pointermove', function (e) {
-      var r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
-  });
-
   // Форма: кнопки «Prøvekjør» / «Bestill» заповнюють тему і повідомлення
   var form = document.getElementById('contact-form');
   var status = document.getElementById('form-status');
@@ -171,7 +162,8 @@
     var a = e.target.closest('[data-interest]');
     if (!a) return;
     interest.value = a.dataset.interest;
-    if (a.dataset.bike && !message.value.trim()) {
+    if (a.dataset.ask && !message.value.trim()) message.value = 'Jeg har et spørsmål om: ' + a.dataset.ask + '.';
+    else if (a.dataset.bike && !message.value.trim()) {
       message.value = (a.dataset.interest === 'Service' ? 'Jeg ønsker å bestille: ' : 'Jeg ønsker prøvekjøring på: ') + a.dataset.bike + '.';
     }
   });
