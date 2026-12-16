@@ -83,6 +83,31 @@
     });
   }
 
+  // Картка моделей у hero: автозміна, пауза, точки
+  var hcard = document.querySelector('.hero-card');
+  if (hcard) {
+    var hSlides = [].slice.call(hcard.querySelectorAll('.hc-slide'));
+    var hDots = [].slice.call(hcard.querySelectorAll('.hc-dots button'));
+    var hProg = hcard.querySelector('.hc-progress');
+    var hPause = hcard.querySelector('.hc-pause');
+    var hIdx = 0;
+    var hRun = function () { hProg.classList.remove('run'); void hProg.offsetWidth; hProg.classList.add('run'); };
+    var hShow = function (i) {
+      hIdx = (i + hSlides.length) % hSlides.length;
+      hSlides.forEach(function (sl, k) { sl.classList.toggle('on', k === hIdx); sl.setAttribute('aria-hidden', k === hIdx ? 'false' : 'true'); });
+      hDots.forEach(function (d, k) { d.classList.toggle('on', k === hIdx); if (k === hIdx) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+      hRun();
+    };
+    hDots.forEach(function (d, k) { d.addEventListener('click', function () { hShow(k); }); });
+    hProg.addEventListener('animationend', function () { hShow(hIdx + 1); });
+    hPause.addEventListener('click', function () {
+      var p = hcard.classList.toggle('paused');
+      hPause.setAttribute('aria-pressed', p ? 'true' : 'false');
+      hPause.setAttribute('aria-label', p ? 'Start automatisk bytte' : 'Pause automatisk bytte');
+    });
+    hRun();
+  }
+
   // Лічильники
   var counters = document.querySelectorAll('[data-count]');
   function runCounter(el) {
