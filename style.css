@@ -584,3 +584,9 @@ body.modal-open{overflow:hidden}
   .form,.contacts{padding:24px 20px;border-radius:20px}
   .ct-list{gap:18px}
 }
+
+/* Мобільний hero: заголовок і кнопки нижче, висота під екран */
+@media (max-width:743px){
+  .hero{height:clamp(640px,100svh,780px)}
+  .hero-content{top:49%}
+}
