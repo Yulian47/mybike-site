@@ -35,25 +35,32 @@
   </div>
 </header>
 
-<nav class="menu" id="menu" aria-label="Hovedmeny" aria-hidden="true">
-  <div class="menu-head">
-    <a class="logo" href="#top" data-close aria-label="MyBiKE, hjem"><img src="assets/icons/logo-dark.svg" alt="MyBiKE" width="187" height="56"></a>
-    <button class="menu-close" type="button" aria-label="Lukk meny"><img src="assets/icons/close.svg" alt="" width="32" height="32"></button>
-  </div>
-  <ul class="menu-list">
-    <li style="--i:0"><a href="#top" data-close>Hjem</a></li>
-    <li style="--i:1"><a href="#move-free" data-close>Om oss</a></li>
-    <li style="--i:2"><a href="#compare" data-close>Sammenlign sykler</a></li>
-    <li style="--i:3"><a href="#details" data-close>Detaljer</a></li>
-    <li style="--i:4"><a href="#service" data-close>Service og reparasjon</a></li>
-    <li style="--i:5"><a href="#faq" data-close>Vanlige spørsmål</a></li>
-    <li style="--i:6"><a href="#contact" data-close>Kontakt</a></li>
-  </ul>
-  <div class="menu-cta">
-    <a class="menu-phone" href="tel:+4722000000">+47 22 00 00 00</a>
-    <a class="menu-book" href="#contact" data-close>Bestill prøvekjøring</a>
-  </div>
-</nav>
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-backdrop" data-close></div>
+  <nav class="menu-panel" aria-label="Hovedmeny">
+    <div class="menu-head">
+      <a class="logo" href="#top" data-close aria-label="MyBiKE, hjem"><img src="assets/icons/logo.svg" alt="MyBiKE" width="187" height="56"></a>
+      <button class="menu-close" type="button" aria-label="Lukk meny"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <ul class="menu-list">
+        <li style="--i:0"><a href="#top" data-close><span class="num">01</span><span class="lbl">Hjem</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li style="--i:1"><a href="#move-free" data-close><span class="num">02</span><span class="lbl">Om oss</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li style="--i:2"><a href="#compare" data-close><span class="num">03</span><span class="lbl">Sammenlign sykler</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li style="--i:3"><a href="#details" data-close><span class="num">04</span><span class="lbl">Detaljer</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li style="--i:4"><a href="#service" data-close><span class="num">05</span><span class="lbl">Service og reparasjon</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li style="--i:5"><a href="#faq" data-close><span class="num">06</span><span class="lbl">Vanlige spørsmål</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li style="--i:6"><a href="#contact" data-close><span class="num">07</span><span class="lbl">Kontakt</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+    </ul>
+    <div class="menu-foot">
+      <a class="btn" href="#contact" data-close data-interest="Prøvekjøring">Bestill prøvekjøring</a>
+      <dl class="menu-info">
+        <div><dt>Telefon</dt><dd><a href="tel:+4722000000">+47 22 00 00 00</a></dd></div>
+        <div><dt>E-post</dt><dd><a href="mailto:hello@mybike.no">hello@mybike.no</a></dd></div>
+        <div><dt>Åpningstider</dt><dd>Man–fre 09–18 · Lør 10–15</dd></div>
+      </dl>
+    </div>
+  </nav>
+</div>
 
 <main id="main">
   <section class="hero" aria-label="MyBiKE">

@@ -20,7 +20,14 @@
   burger.addEventListener('click', openMenu);
   closeBtn.addEventListener('click', closeMenu);
   menu.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) closeMenu(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) closeMenu(); });
+  document.addEventListener('keydown', function (e) {
+    if (!menu.classList.contains('open')) return;
+    if (e.key === 'Escape') { closeMenu(); return; }
+    if (e.key !== 'Tab') return;
+    var f = menu.querySelectorAll('a[href],button'), first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -61,16 +68,19 @@
   }
 
   // Підсвітка активного пункту меню
-  var spyLinks = {};
-  [].forEach.call(document.querySelectorAll('.nav-inline a'), function (a) { spyLinks[a.getAttribute('href').slice(1)] = a; });
+  var spyLinks = [].slice.call(document.querySelectorAll('.nav-inline a, .menu-list a'));
   if ('IntersectionObserver' in window) {
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
-        for (var k in spyLinks) spyLinks[k].classList.toggle('active', k === en.target.id);
+        spyLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id); });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    Object.keys(spyLinks).forEach(function (id) { var el = document.getElementById(id); if (el) spy.observe(el); });
+    var seen = {};
+    spyLinks.forEach(function (a) {
+      var id = a.getAttribute('href').slice(1), el = document.getElementById(id);
+      if (el && id !== 'top' && !seen[id]) { seen[id] = 1; spy.observe(el); }
+    });
   }
 
   // Лічильники
