@@ -342,6 +342,7 @@ p{text-wrap:pretty}
 @media (min-width:1101px){
   .nav-inline{display:flex;gap:36px}
   .header-btns .btn{display:flex}
+  .burger{display:none}
 }
 .link-arrow{position:relative}
 .link-arrow::before{content:"";position:absolute;inset:-14px -8px}
