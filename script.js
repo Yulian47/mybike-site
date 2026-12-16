@@ -1,4 +1,4 @@
-/* MyBiKE: меню та форма */
+/* MyBiKE: меню, анімації та форма */
 (function () {
   var body = document.body;
   var menu = document.getElementById('menu');
@@ -22,23 +22,110 @@
   menu.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) closeMenu(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) closeMenu(); });
 
-  // Форма: перевірка полів. Підключіть відправку до свого бекенду (див. README).
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Шапка, прогрес скролу, паралакс hero
+  var header = document.querySelector('.header');
+  var progress = document.querySelector('.progress');
+  var heroMedia = document.querySelector('.hero-media');
+  var ticking = false;
+  function onScroll() {
+    var y = window.pageYOffset;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    header.classList.toggle('scrolled', y > 40);
+    progress.style.setProperty('--p', max > 0 ? Math.min(y / max, 1) : 0);
+    if (!reduce && heroMedia && y < 900) heroMedia.style.setProperty('--py', (y * 0.18).toFixed(1) + 'px');
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
+
+  // Поява елементів при скролі
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        el.classList.add('in');
+        io.unobserve(el);
+        // після появи знімаємо .reveal, щоб не заважав hover-ефектам
+        setTimeout(function () { el.classList.remove('reveal'); }, 2000);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    [].forEach.call(revealEls, function (el) { io.observe(el); });
+  } else {
+    [].forEach.call(revealEls, function (el) { el.classList.add('in'); });
+  }
+
+  // Лічильники
+  var counters = document.querySelectorAll('[data-count]');
+  function runCounter(el) {
+    var end = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), t0 = null, dur = 1600;
+    function step(t) {
+      if (t0 === null) t0 = t;
+      var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 4);
+      el.textContent = (end * e).toFixed(dec);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if ('IntersectionObserver' in window && !reduce) {
+    var co = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { runCounter(en.target); co.unobserve(en.target); } });
+    }, { threshold: 0.6 });
+    [].forEach.call(counters, function (el) { el.textContent = '0'; co.observe(el); });
+  }
+
+  // Підсвітка карток послуг за курсором
+  [].forEach.call(document.querySelectorAll('.svc'), function (card) {
+    card.addEventListener('pointermove', function (e) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  // Форма: кнопки «Test ride» / «Book» заповнюють тему і повідомлення
   var form = document.getElementById('contact-form');
   var status = document.getElementById('form-status');
+  var interest = form.elements.interest;
+  var message = form.elements.message;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-interest]');
+    if (!a) return;
+    interest.value = a.dataset.interest;
+    if (a.dataset.bike && !message.value.trim()) {
+      message.value = (a.dataset.interest === 'Service' ? 'I would like to book: ' : 'I would like a test ride on: ') + a.dataset.bike + '.';
+    }
+  });
+
+  // Форма: перевірка полів і відправка в contact.php (лист на e-mail власника).
+  var sendBtn = form.querySelector('.send');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var ok = true;
     [].forEach.call(form.querySelectorAll('input,textarea'), function (el) {
       var valid = el.value.trim() !== '' && (el.type !== 'email' || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim()));
-      el.closest('.field').classList.toggle('invalid', !valid); if (!valid) ok = false;
+      var f = el.closest('.field');
+      f.classList.remove('invalid'); void f.offsetWidth; f.classList.toggle('invalid', !valid);
+      if (!valid) ok = false;
     });
+    status.classList.remove('ok');
     if (!ok) { status.textContent = 'Please fill in all fields correctly.'; return; }
-    var d = new FormData(form);
-    var subject = encodeURIComponent('MyBiKE: message from ' + d.get('name'));
-    var text = encodeURIComponent(d.get('message') + '\n\n' + d.get('name') + ' <' + d.get('email') + '>');
-    status.textContent = 'Thank you! Opening your email app…';
-    window.location.href = 'mailto:hello@miami.com?subject=' + subject + '&body=' + text;
-    form.reset();
+    status.textContent = '';
+    sendBtn.classList.add('loading'); sendBtn.disabled = true;
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.ok, msg: j.message }; }); })
+      .catch(function () { return { ok: false }; })
+      .then(function (res) {
+        sendBtn.classList.remove('loading'); sendBtn.disabled = false;
+        if (res.ok) { status.classList.add('ok'); status.textContent = 'Thank you! We will get back to you shortly.'; form.reset(); }
+        else { status.textContent = (res && res.msg) || 'Could not send the message. Please email us directly.'; }
+      });
   });
   form.addEventListener('input', function (e) { var f = e.target.closest('.field'); if (f) f.classList.remove('invalid'); });
+
 })();
