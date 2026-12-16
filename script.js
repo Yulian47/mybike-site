@@ -108,6 +108,32 @@
     hRun();
   }
 
+  // Модальне вікно «Les mer»
+  var dlg = document.getElementById('bike-dialog');
+  var SPECS = [['Rekkevidde', 'Opptil 70 km'], ['Batteri', 'Avtagbart, 2,4 kg'], ['Bremser', 'Hydrauliske skivebremser'], ['Lys', 'Integrert i rammen'], ['Lås', 'Automatisk opplåsing med app'], ['Sporing', 'GPS']];
+  if (dlg && dlg.showModal) {
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-details]');
+      if (btn) {
+        var card = btn.closest('.bike');
+        var name = card.querySelector('h3').textContent;
+        document.getElementById('bd-img').src = card.querySelector('.bike-img img').src;
+        document.getElementById('bd-img').alt = 'Sykkelen ' + name;
+        document.getElementById('bd-tag').textContent = card.dataset.tag;
+        document.getElementById('bd-title').textContent = name;
+        document.getElementById('bd-desc').textContent = card.querySelector('.bike-desc').textContent;
+        document.getElementById('bd-price').textContent = card.querySelector('.price').textContent;
+        var cta = document.getElementById('bd-cta'); cta.dataset.bike = name;
+        var rows = [['Ramme', card.dataset.frame]].concat(SPECS);
+        document.getElementById('bd-specs').innerHTML = rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('');
+        dlg.showModal(); body.classList.add('modal-open');
+        return;
+      }
+      if (e.target.closest('[data-dialog-close]') || e.target === dlg) dlg.close();
+    });
+    dlg.addEventListener('close', function () { body.classList.remove('modal-open'); });
+  }
+
   // Лічильники
   var counters = document.querySelectorAll('[data-count]');
   function runCounter(el) {
