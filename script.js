@@ -89,7 +89,6 @@
     var hSlides = [].slice.call(hcard.querySelectorAll('.hc-slide'));
     var hDots = [].slice.call(hcard.querySelectorAll('.hc-dots button'));
     var hProg = hcard.querySelector('.hc-progress');
-    var hPause = hcard.querySelector('.hc-pause');
     var hIdx = 0;
     var hRun = function () { hProg.classList.remove('run'); void hProg.offsetWidth; hProg.classList.add('run'); };
     var hShow = function (i) {
@@ -100,11 +99,6 @@
     };
     hDots.forEach(function (d, k) { d.addEventListener('click', function () { hShow(k); }); });
     hProg.addEventListener('animationend', function () { hShow(hIdx + 1); });
-    hPause.addEventListener('click', function () {
-      var p = hcard.classList.toggle('paused');
-      hPause.setAttribute('aria-pressed', p ? 'true' : 'false');
-      hPause.setAttribute('aria-label', p ? 'Start automatisk bytte' : 'Pause automatisk bytte');
-    });
     hRun();
   }
 
