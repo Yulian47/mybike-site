@@ -1,4 +1,5 @@
 <?php
+// © 2026 Filigrana Digital. Alle rettigheter forbeholdt. All rights reserved. Unauthorised copying or reuse is prohibited.
 // Контактна форма: надсилає лист на вказану адресу. Змініть $to і $from на дані клієнта.
 $to   = 'hello@mybike.no';          // e-mail, куди приходять повідомлення
 $from = 'noreply@' . preg_replace('/^www\./', '', $_SERVER['HTTP_HOST'] ?? 'example.com'); // адреса з домену сайту
