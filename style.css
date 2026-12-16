@@ -92,7 +92,7 @@ main>section:not(.hero){max-width:var(--max);margin:0 auto;padding-left:var(--pa
 /* ───────── Footer ───────── */
 .footer{position:relative;width:100%}
 .footer-img{width:100%;height:clamp(420px,36vw,700px);object-fit:cover;object-position:50% 50%}
-.copy{position:absolute;right:max(var(--pad),calc((100% - var(--max))/2 + var(--pad)));bottom:24px;font:500 14px/1 'Ubuntu',var(--font);text-transform:uppercase;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.copy{position:absolute;right:max(var(--pad),calc((100% - var(--max))/2 + var(--pad)));bottom:24px;font:500 14px/1 'Ubuntu',var(--font);text-transform:uppercase;color:#111;font-weight:500;text-shadow:0 0 10px rgba(255,255,255,.45)}
 
 /* ═════════ Планшет (макет 744) ═════════ */
 @media (max-width:1100px){
