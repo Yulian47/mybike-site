@@ -524,3 +524,25 @@ body.modal-open{overflow:hidden}
   .step{padding:22px}
   .step h3{margin-top:20px}
 }
+
+/* Сервіс: широкі горизонтальні картки 2×2 */
+.service-grid{grid-template-columns:repeat(2,1fr);gap:24px}
+.svc{flex-direction:row}
+.svc-head{flex:none;width:36%;height:auto;min-height:260px;background:radial-gradient(110% 90% at 30% 25%,#3a3a3a 0%,#232323 75%);border-right:1px solid rgba(255,255,255,.08)}
+.svc-head svg{width:104px;height:104px;padding:25px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);stroke-width:1.4;transition:background .35s}
+.svc:hover .svc-head svg{background:rgba(255,255,255,.12)}
+.svc .bike-body{flex:1;min-width:0;padding:30px 30px 28px}
+.svc .bike-body h3{font-size:24px}
+.svc .bike-desc{font-size:15px}
+.svc .price{font-size:26px;padding-top:24px}
+.svc .bike-actions .btn{font-size:14px}
+@media (max-width:1100px){
+  .service-grid{grid-template-columns:1fr;max-width:680px;margin-left:auto;margin-right:auto;gap:20px}
+}
+@media (max-width:743px){
+  .svc{flex-direction:column}
+  .svc-head{width:auto;min-height:0;height:130px;border-right:0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .svc-head svg{width:76px;height:76px;padding:19px}
+  .svc .bike-body{padding:22px 20px 20px}
+  .svc .bike-body h3{font-size:22px}
+}
