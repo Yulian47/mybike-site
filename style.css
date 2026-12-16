@@ -348,15 +348,9 @@ p{text-wrap:pretty}
 .hc-dots button::before{content:"";position:absolute;left:5px;right:5px;top:13px;height:3px;border-radius:3px;background:rgba(255,255,255,.28);transition:background .3s}
 .hc-dots button:hover::before{background:rgba(255,255,255,.6)}
 .hc-dots button.on::before{background:#fff}
-.hc-pause{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:none;color:#fff;cursor:pointer;opacity:.7;transition:opacity .2s,background .2s}
-.hc-pause:hover{opacity:1;background:rgba(255,255,255,.12)}
-.hc-pause svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.hc-pause .i-play{display:none;fill:currentColor;stroke-width:1}
-.hc-pause[aria-pressed="true"] .i-pause{display:none}
-.hc-pause[aria-pressed="true"] .i-play{display:block}
 .hc-progress{position:absolute;left:0;right:0;bottom:0;height:2px;background:#fff;transform:scaleX(0);transform-origin:0 50%}
 .hc-progress.run{animation:hcfill 5.5s linear forwards}
-.hero-card:hover .hc-progress,.hero-card:focus-within .hc-progress,.hero-card.paused .hc-progress{animation-play-state:paused}
+.hero-card:hover .hc-progress,.hero-card:focus-within .hc-progress{animation-play-state:paused}
 
 /* hero-контент піднімаємо, коли картка внизу по центру */
 @media (max-width:1279px){
@@ -519,3 +513,8 @@ body.modal-open{overflow:hidden}
 }
 .details{padding-top:140px}
 @media (max-width:743px){.details{padding-top:80px}}
+
+.hc-foot .btn{flex:none;height:40px;padding:0 22px;font-size:13px}
+.hc-ctrl{justify-content:center}
+@media (max-width:743px){.hc-foot .btn{height:38px;padding:0 18px}}
+@media (max-width:359px){.hc-foot .btn{height:34px;padding:0 14px;font-size:12px}}
