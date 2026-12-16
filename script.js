@@ -102,7 +102,7 @@
     }
   });
 
-  // Форма: перевірка полів. Демо-відправка; для реальної підключіть свій бекенд (див. README).
+  // Форма: перевірка полів і відправка в contact.php (лист на e-mail власника).
   var sendBtn = form.querySelector('.send');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -117,24 +117,15 @@
     if (!ok) { status.textContent = 'Please fill in all fields correctly.'; return; }
     status.textContent = '';
     sendBtn.classList.add('loading'); sendBtn.disabled = true;
-    setTimeout(function () {
-      sendBtn.classList.remove('loading'); sendBtn.disabled = false;
-      status.classList.add('ok');
-      status.textContent = 'Thank you! We will get back to you shortly.';
-      form.reset();
-    }, 1100);
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.ok, msg: j.message }; }); })
+      .catch(function () { return { ok: false }; })
+      .then(function (res) {
+        sendBtn.classList.remove('loading'); sendBtn.disabled = false;
+        if (res.ok) { status.classList.add('ok'); status.textContent = 'Thank you! We will get back to you shortly.'; form.reset(); }
+        else { status.textContent = (res && res.msg) || 'Could not send the message. Please email us directly.'; }
+      });
   });
   form.addEventListener('input', function (e) { var f = e.target.closest('.field'); if (f) f.classList.remove('invalid'); });
 
-  // Демо-панель
-  var demoBtn = document.querySelector('.demo-toggle');
-  var demoPanel = document.getElementById('demo-panel');
-  demoBtn.addEventListener('click', function () {
-    var open = demoPanel.hidden;
-    demoPanel.hidden = !open;
-    demoBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-  document.addEventListener('click', function (e) {
-    if (!demoPanel.hidden && !e.target.closest('.demo')) { demoPanel.hidden = true; demoBtn.setAttribute('aria-expanded', 'false'); }
-  });
 })();
